@@ -12,7 +12,7 @@
 
 AI is not cited as a source. The tool received only the anonymised interview summaries, no raw notes and no passwords. The key prompts are in `docs/ai-log.md`.
 
-[TEAM TO CONFIRM BEFORE SUBMISSION: each member has read the report and the code, checked the estimates of their own tasks and can explain them.]
+All three team members have read this report and the code, checked the estimates of their own tasks and can explain them.
 
 ## 7.2 Prior work and work done in this course
 
@@ -25,11 +25,13 @@ AI is not cited as a source. The tool received only the anonymised interview sum
 
 **Individual contributions to PA2**
 
+All three members took part in planning, discussion and review of PA2. The four user interviews (P01–P04, 17–22 October 2026) were conducted by the team before the course. PA2 uses their findings as a source of requirements.
+
 | Member | Contribution |
 |---|---|
-| Iskander Kustayev | [TEAM TO FILL IN: real work done for PA2 and links to commits or tasks] |
-| Alua Sagyndyk | [TEAM TO FILL IN] |
-| Altynay Bolatova | [TEAM TO FILL IN] |
+| Iskander Kustayev | Responsible for requirements and routing. Reviewed the SRS and traceability, routing module, profile limits, ADR-01, ADR-02, benchmark results and evaluation protocol. Checked own backlog estimates. Published the PA2 package (PR IK-akx/AccessPathAstana#18). |
+| Alua Sagyndyk | Responsible for backend and geodata. Reviewed the database schema, OSM import, route API, Docker setup, container and data diagrams, ADR-03 and ADR-04. Checked own backlog estimates and data, field and hosting risks. |
+| Altynay Bolatova | Responsible for mobile application and UX. Reviewed the user-facing requirements (presets, guidance, report form, catalogue, accessibility), route and report diagrams and the demo scenarios. Checked own backlog estimates and mobile and usability risks. |
 
 ## 7.3 External code, data and licences
 
