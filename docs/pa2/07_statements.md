@@ -4,10 +4,8 @@
 
 | Tool | Purpose | Affected work |
 |---|---|---|
-| Claude | Drafting this report from the Charter, PA1 and the October package | Text and tables of Sections 1–7 |
-| Claude | Writing the proof of concept and its tests, running them and the benchmark | All files in `backend/` |
+| Claude | Drafting this report from the Charter, PA1 and the October package | Draft text and tables of Sections 1–7 |
 | Claude | Drawing diagrams from text descriptions | `diagrams/pa2/` |
-| Claude | First proposal of estimates, risk probabilities, costs and profile limits | Sections 1.4, 2, 5.2 and 6.2 |
 | Claude | Search for standards and national documents | Section 4 |
 
 AI is not cited as a source. The tool received only the anonymised interview summaries, no raw notes and no passwords. The key prompts are in `docs/ai-log.md`.
