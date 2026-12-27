@@ -1,0 +1,20 @@
+flowchart LR
+  P["<b>Pedestrian</b><br/>wheelchair, stroller, crutches, older"]
+  C["<b>Contributor</b><br/>signed-in pedestrian who reports barriers"]
+  M["<b>Moderator</b><br/>checks reports and evidence"]
+  D["<b>Data maintainer</b><br/>imports OSM, runs the field audit"]
+  S(["<b>AccessPath Astana</b><br/>finds routes inside explicit mobility limits and shows what is unknown"])
+  O["<b>OpenStreetMap extract</b><br/>paths and tags, ODbL"]
+  T["<b>Map tile provider</b><br/>background map"]
+  P -->|"chooses limits, requests route"| S
+  C -->|"sends barrier report and photo"| S
+  M -->|"confirms or rejects with a reason"| S
+  D -->|"loads data, records observations"| S
+  S -->|"imports a dated extract"| O
+  S -->|"loads tiles over HTTPS"| T
+  classDef person fill:#dfeee9,stroke:#0b5d4e,color:#10231f
+  classDef ext fill:#eceff1,stroke:#6b7a83,color:#22303a
+  classDef sys fill:#0b5d4e,stroke:#0b5d4e,color:#fff
+  class P,C,M,D person
+  class O,T ext
+  class S sys

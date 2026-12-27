@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "python": "3.13.18",
+  "cpus": 4,
+  "snapshot": "8a63a6bf7477",
+  "nodes": 12544,
+  "directed_edges": 49728,
+  "graph_build_s": 0.3,
+  "single_thread": {
+    "requests": 40,
+    "routes_found": 30,
+    "cost_mismatches": 0,
+    "dijkstra": {
+      "median_ms": 37.8,
+      "p95_ms": 93.0,
+      "median_expanded": 5586.0
+    },
+    "astar": {
+      "median_ms": 12.5,
+      "p95_ms": 48.9,
+      "median_expanded": 1570.5
+    }
+  },
+  "http": {
+    "clients": 10,
+    "requests": 200,
+    "astar": {
+      "median_ms": 358,
+      "p95_ms": 702,
+      "statuses": {
+        "200": 152,
+        "409": 47,
+        "422": 1
+      }
+    },
+    "dijkstra": {
+      "median_ms": 565,
+      "p95_ms": 1106,
+      "statuses": {
+        "200": 152,
+        "409": 47,
+        "422": 1
+      }
+    }
+  }
+}

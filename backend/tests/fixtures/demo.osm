@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC test network. It does not describe real streets of Astana. -->
+<osm version="0.6">
+ <node id="1" lat="51.0960000" lon="71.4120000"></node>
+ <node id="2" lat="51.0960000" lon="71.4134304"></node>
+ <node id="3" lat="51.0960000" lon="71.4138596"></node>
+ <node id="4" lat="51.0960000" lon="71.4152900"></node>
+ <node id="5" lat="51.0965390" lon="71.4128583"></node>
+ <node id="6" lat="51.0965390" lon="71.4144317"><tag k="kerb" v="raised"/></node>
+ <node id="7" lat="51.0965390" lon="71.4146034"><tag k="kerb" v="lowered"/></node>
+ <node id="8" lat="51.0953712" lon="71.4128583"></node>
+ <node id="9" lat="51.0953712" lon="71.4141457"></node>
+ <node id="10" lat="51.0953712" lon="71.4143173"></node>
+ <node id="11" lat="51.0973475" lon="71.4117139"></node>
+ <node id="12" lat="51.0975271" lon="71.4135735"><tag k="kerb" v="flush"/></node>
+ <node id="13" lat="51.0975271" lon="71.4137451"><tag k="kerb" v="lowered"/></node>
+ <node id="14" lat="51.0973475" lon="71.4155761"></node>
+ <way id="101"><nd ref="1"/><nd ref="2"/><tag k="highway" v="footway"/><tag k="surface" v="asphalt"/><tag k="width" v="2"/><tag k="incline" v="1%"/></way>
+ <way id="102"><nd ref="2"/><nd ref="3"/><tag k="highway" v="steps"/><tag k="surface" v="concrete"/><tag k="width" v="2"/><tag k="incline" v="30%"/></way>
+ <way id="103"><nd ref="3"/><nd ref="4"/><tag k="highway" v="footway"/><tag k="surface" v="asphalt"/><tag k="width" v="2"/><tag k="incline" v="0%"/></way>
+ <way id="104"><nd ref="1"/><nd ref="5"/><nd ref="6"/><tag k="highway" v="footway"/><tag k="surface" v="paving_stones"/><tag k="width" v="1.8"/><tag k="incline" v="2%"/></way>
+ <way id="105"><nd ref="6"/><nd ref="7"/><tag k="highway" v="footway"/><tag k="footway" v="crossing"/><tag k="surface" v="asphalt"/><tag k="width" v="3"/><tag k="incline" v="0%"/></way>
+ <way id="106"><nd ref="7"/><nd ref="4"/><tag k="highway" v="footway"/><tag k="surface" v="paving_stones"/><tag k="width" v="1.8"/><tag k="incline" v="-2%"/></way>
+ <way id="107"><nd ref="1"/><nd ref="8"/><nd ref="9"/><tag k="highway" v="footway"/><tag k="surface" v="asphalt"/><tag k="width" v="1.5"/></way>
+ <way id="108"><nd ref="9"/><nd ref="10"/><tag k="highway" v="footway"/><tag k="footway" v="crossing"/><tag k="surface" v="asphalt"/></way>
+ <way id="109"><nd ref="10"/><nd ref="4"/><tag k="highway" v="footway"/><tag k="surface" v="asphalt"/><tag k="width" v="1.5"/></way>
+ <way id="110"><nd ref="1"/><nd ref="11"/><nd ref="12"/><tag k="highway" v="footway"/><tag k="surface" v="asphalt"/><tag k="width" v="2.5"/><tag k="incline" v="1%"/></way>
+ <way id="111"><nd ref="12"/><nd ref="13"/><tag k="highway" v="footway"/><tag k="footway" v="crossing"/><tag k="surface" v="asphalt"/><tag k="width" v="3"/><tag k="incline" v="0%"/></way>
+ <way id="112"><nd ref="13"/><nd ref="14"/><nd ref="4"/><tag k="highway" v="footway"/><tag k="surface" v="asphalt"/><tag k="width" v="2.5"/><tag k="incline" v="-1%"/></way>
+</osm>

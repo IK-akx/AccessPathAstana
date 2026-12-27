@@ -1,0 +1,28 @@
+flowchart TB
+  U["<b>Pedestrian / contributor</b>"]
+  M["<b>Moderator / maintainer</b>"]
+  subgraph SYS["AccessPath Astana"]
+    A["<b>Mobile app</b><br/>Flutter, flutter_map<br/><i>planned, sprint 1</i>"]
+    W["<b>Moderator page</b><br/>HTML served by the API<br/><i>planned, sprint 2</i>"]
+    B["<b>API and routing</b><br/>Python, FastAPI, one process<br/><i>route part works in the PoC</i>"]
+    I["<b>Import tool</b><br/>Python command line<br/><i>works in the PoC</i>"]
+    DB[("<b>Database</b><br/>PostgreSQL 16, PostGIS 3.4<br/><i>schema works in the PoC</i>")]
+    F[("<b>Photo volume</b><br/>private files, no EXIF<br/><i>planned, sprint 2</i>")]
+  end
+  O["<b>OSM extract</b>"]
+  T["<b>Tile provider</b>"]
+  U --> A
+  M --> W
+  A -->|"REST/JSON, HTTPS"| B
+  W -->|"REST/JSON, HTTPS"| B
+  A -->|"tiles"| T
+  B -->|"SQL"| DB
+  B -->|"read/write"| F
+  I -->|"SQL"| DB
+  O -->|"XML file"| I
+  classDef ok fill:#0b5d4e,stroke:#0b5d4e,color:#fff
+  classDef plan fill:#fff,stroke:#0b5d4e,color:#10231f,stroke-dasharray:5 4
+  classDef ext fill:#eceff1,stroke:#6b7a83,color:#22303a
+  class B,I,DB ok
+  class A,W,F plan
+  class U,M,O,T ext

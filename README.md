@@ -15,12 +15,15 @@ An Astana pilot bounded by Turar Ryskulov Street, Orynbor Street, Kabanbay Batyr
 - All: user research, analysis, integration and thesis.
 
 ## Current status
-Analysis and design package prepared on 20 October 2026 and revised on 23 October 2026. No application implementation or field dataset exists. Four interviews were conducted on 17–22 October 2026, with anonymized translated summaries and requirement decisions included. The team reports YouTrack creation and task assignment; its URL and actual IDs must be added. A hosted Git repository URL has not been supplied. Topic approval is reported by the team; substantive review of this package is pending.
+27 December 2026, PA2: requirements, architecture, risk register and plan are in `docs/pa2/`. A backend proof of concept finds routes on a synthetic network (`backend/`). The mobile app, report API, catalogue and field dataset do not exist yet. The October package is kept under the tag `pre-defense-1`.
 
 ## Proposed technologies
 Flutter and flutter_map; Python/FastAPI with an internal routing package; PostgreSQL/PostGIS; REST/OpenAPI; Docker Compose. See docs/05_technology_comparison.md for alternatives.
 
 ## Documentation
+- [PA2: requirements](docs/pa2/01_srs.md), [risks](docs/pa2/02_risk_register.md), [architecture](docs/pa2/03_architecture.md), [standards](docs/pa2/04_standards.md), [proof of concept](docs/pa2/05_proof_of_concept.md), [plan](docs/pa2/06_plan.md)
+- [Decision records](docs/pa2/adr), [backlog](management/pa2/backlog.csv), [risk data](management/pa2/risks.csv)
+- [AI log](docs/ai-log.md)
 - [Complete report](Diploma_report(1).pdf)
 - [Proposal](docs/01_project_proposal.md)
 - [Requirements](docs/06_requirements_specification.md)
@@ -41,7 +44,7 @@ YouTrack URL: https://accesspath-astana.youtrack.cloud/projects/AP
 Supervisor review record: management/supervisor_review.md.
 
 ## Viewing and running
-Open report.md in a Markdown viewer; open PNG/SVG files to inspect diagrams and mockups. There is no application code to execute or test yet. Add setup, dependency, execution and testing commands with the first runnable implementation.
+Open report.md in a Markdown viewer; open PNG/SVG files to inspect diagrams and mockups. To run and test the backend, see [backend/README.md](backend/README.md).
 
 ## Contribution workflow
 Create a task with owner, outcome, criteria and deadline. Work in an ID-named branch and link commits/PRs. Another team member reviews before merge into main. Record real progressive changes under individual accounts. Do not backdate work or invent review history. Tag the exact first submission pre-defense-1 when ready and keep submitted tags fixed.

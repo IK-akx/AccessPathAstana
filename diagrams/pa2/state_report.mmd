@@ -1,0 +1,13 @@
+stateDiagram-v2
+  direction LR
+  [*] --> pending: contributor submits
+  pending --> confirmed: moderator confirms
+  pending --> rejected: moderator rejects
+  confirmed --> resolved: moderator sees it is gone
+  confirmed --> stale: temporary barrier not rechecked in time
+  stale --> confirmed: rechecked, still there
+  stale --> resolved: rechecked, gone
+  rejected --> [*]
+  resolved --> [*]
+  note right of confirmed: closes the edge if impassable
+  note right of stale: edge stays closed until rechecked

@@ -1,0 +1,33 @@
+flowchart TB
+  APP["Mobile app"]
+  subgraph API["API and routing process"]
+    R["<b>Route endpoint</b><br/>api.py<br/>validation, error codes"]
+    RT["<b>Routing</b><br/>routing.py<br/>eligibility, cost, Dijkstra, A*"]
+    PR["<b>Profiles</b><br/>profiles.py<br/>limits, weights, required data"]
+    G["<b>Snapshot</b><br/>graph.py<br/>immutable graph and checksum"]
+    ST["<b>Store</b><br/>store.py<br/>PostGIS to snapshot"]
+    RP["<b>Report service</b><br/>reports, photos, moderation"]
+    CA["<b>Catalogue service</b><br/>places and entrances"]
+    AU["<b>Access control</b><br/>sign-in, roles"]
+  end
+  IM["<b>Import</b><br/>osm_import.py<br/>tags to edges, missing-data report"]
+  DB[("PostGIS")]
+  APP --> R
+  APP --> RP
+  APP --> CA
+  R --> RT
+  R --> PR
+  RT --> G
+  ST --> G
+  ST --> DB
+  RP --> AU
+  RP -->|"asks for a new snapshot"| ST
+  RP --> DB
+  CA --> DB
+  IM --> DB
+  classDef ok fill:#0b5d4e,stroke:#0b5d4e,color:#fff
+  classDef plan fill:#fff,stroke:#0b5d4e,color:#10231f,stroke-dasharray:5 4
+  classDef ext fill:#eceff1,stroke:#6b7a83,color:#22303a
+  class R,RT,PR,G,ST,IM ok
+  class RP,CA,AU plan
+  class APP,DB ext

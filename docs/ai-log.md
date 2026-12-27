@@ -21,3 +21,19 @@ Purposes: structuring the report, fixing document format (GOST), grammar editing
 - AI output is checked by the team; every member must be able to explain every part of the report.
 - No credentials or confidential data are sent to AI tools.
 - Sources, data and interview material come from the team and the cited publications; AI is not cited as a source.
+
+---
+
+# AI Log — PA2 (27 December 2026)
+
+Tool used: Claude (in a Claude project with the Charter, PA1 and the October package).
+
+| # | Prompt (Russian, as written) | English gloss | Used for |
+|---|---|---|---|
+| 9 | вот первый драфт нашего проекта, полностью изучи его | here is the first draft of our project, study it fully | Context |
+| 10 | Мы уже выполнили и защитили первый ассаймент, я сейчас загружу условия задачи и наше выполнение, ты их тоже изучи и запомни | we have completed and defended the first assignment; study the task and our work too | Context |
+| 11 | так давай теперь перейдем ко следующему ассайменту (attached: PA2 brief and deadline) | let us move to the next assignment | PA2 package |
+
+What Claude produced from these prompts: the draft of the PA2 report, requirements criteria, first estimates and risk values, ADR drafts, diagrams, the code and tests in `backend/`, and the benchmark run.
+
+What the team checked or changed: _to be filled in by the team before submission_.
