@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor U as User
+  participant A as Mobile app
+  participant E as Route endpoint
+  participant S as Snapshot
+  participant R as Routing
+  U->>A: preset, limits, two points
+  A->>E: POST /v1/routes (strict)
+  E->>E: validate limits and pilot area
+  alt point outside the pilot area or far from a path
+    E-->>A: 422 OUTSIDE_PILOT or NO_CONNECTED_EDGE
+  else points are valid
+    E->>S: nearest nodes
+    E->>R: A* over edges inside the limits
+    alt route found
+      R-->>E: edges, cost, expanded vertices
+      E-->>A: 200 line, distance, unknown share, warnings, snapshot ID
+    else no route
+      E->>R: check again with unknown data allowed
+      E-->>A: 409 DATA_INSUFFICIENT or NO_ROUTE
+      A-->>U: explains the reason, never relaxes the limits
+    end
+  end

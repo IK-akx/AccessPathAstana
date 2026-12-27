@@ -1,0 +1,16 @@
+id,type,risk,probability,impact,schedule_h,cash_kzt,owner,response,trigger
+R-01,Data,Pilot OSM data lack kerb slope and width values so strict mode returns no route,0.70,5,30,0,Alua,Reduce: audit a few corridors first and report no-route rate openly,Missing-data report shows over 50% unknown on chosen corridors
+R-02,Schedule,Mobile app takes longer than planned because Dart is new to the team,0.50,4,30,0,Altynay,Reduce: Android first and iOS after; fall back to list instead of map for the catalogue,Android build with map not ready by 3 January
+R-03,Schedule,Sprints fall on New Year holidays and exam period,0.50,3,20,0,Iskander,Accept with buffer: keep at least 15% of hours free and move Should work out first,Less than 70% of sprint tasks closed
+R-04,Quality,Profile limits are wrong for real users,0.40,4,15,0,Iskander,Reduce: users can edit limits; check values with P01-P04 before freezing,Two or more interviewees reject a default
+R-05,Technical,Route calculation is too slow on the 2-vCPU server,0.15,3,12,15000,Iskander,Reduce: A* by default; measure early; add a worker process if needed,p95 over 1.5 s in the first server test
+R-06,Quality,A wrong or stale confirmed report sends a user to a blocked path,0.25,5,12,0,Alua,Reduce: moderator review; stale closures stay closed; show dates and unknown share,A recheck contradicts a confirmed report
+R-07,Technical,No iOS device or Mac is available for the build,0.40,4,10,60000,Altynay,Transfer: borrow a Mac from the university or rent a cloud Mac for a few days,No confirmed device by 10 January
+R-08,Field,Snow and ice hide kerbs so January measurements are impossible or unsafe,0.60,4,16,10000,Alua,Avoid and reduce: measure cleared crossings only; mark the rest unknown; work in pairs,More than 30% of planned features not measurable
+R-09,Legal,Personal data are stored outside Kazakhstan or kept without consent,0.20,4,10,30000,Alua,Avoid: collect only e-mail; host in Kazakhstan; delete on request,Hosting contract names a foreign data centre
+R-10,Financial,Hosting costs exceed the plan because of a longer pilot or larger server,0.30,2,2,40000,Alua,Reduce: fixed monthly tariff; one server; stop it after the defence,Monthly bill 20% over plan
+R-11,Financial,Tile provider limits free use or asks for payment,0.25,3,8,25000,Altynay,Reduce: tile address is a setting; keep a second provider; no bulk download,Provider warning or HTTP 403 or 429
+R-12,Financial,Tenge weakens and services priced in dollars cost more,0.40,1,0,15000,Iskander,Accept: prefer tenge tariffs and keep a cash reserve,Rate changes by more than 10%
+R-13,Team,A member is ill or unavailable for a week,0.30,4,20,0,Iskander,Reduce: reviewed pull requests and written run steps so another member can continue,No update for two working days
+R-14,People,Fewer than five volunteers join the usability test,0.40,3,6,15000,Altynay,Reduce: start inviting in sprint 2 through interviewees; report the real number,Fewer than three confirmed by 11 January
+R-15,Security,Credentials or photos with personal data leak through the repository,0.10,5,12,0,Alua,Avoid: .env is ignored; photos stay outside git; review every pull request,Secret found in a commit

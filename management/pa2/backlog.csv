@@ -1,0 +1,36 @@
+id,title,owner,sprint,priority,requirements,optimistic_h,likely_h,pessimistic_h
+PB-01,Import a dated OSM extract of the pilot area and publish the missing-data report,Alua,1,Must,FR-13,3,5,9
+PB-02,Check pilot polygon corners and choose audit corridors with a field form,Alua,1,Must,FR-13,3,4,7
+PB-03,Run route API and PostGIS with pilot data and expose errors in OpenAPI,Alua,1,Must,FR-02 FR-05 FR-06,3,5,8
+PB-04,Snap origin and destination to the nearest edge and split it,Iskander,1,Must,FR-02,4,6,10
+PB-05,Produce text instructions from the route edges,Iskander,1,Must,FR-05 FR-07,3,5,8
+PB-06,Check proposed profile limits with P01-P04 and the supervisor,Iskander,1,Must,FR-01 FR-03,2,3,5
+PB-07,Flutter project with Android build and pilot map,Altynay,1,Must,FR-02 NFR-03 NFR-10,5,8,13
+PB-08,Preset and route result screens with strict and exploratory and no-route states,Altynay,1,Must,FR-01 FR-04 FR-05 FR-06,5,7,11
+PB-09,Sign-in and three roles,Iskander,2,Must,FR-09 NFR-05 NFR-09,3,5,9
+PB-10,Refresh the route snapshot after a moderator decision,Iskander,2,Must,FR-11 FR-12,3,4,7
+PB-11,Catalogue API for places and entrance attributes,Iskander,2,Must,FR-16 FR-17,3,5,8
+PB-12,Report API with photo check and EXIF removal and idempotency,Alua,2,Must,FR-08 FR-18 NFR-06,5,7,12
+PB-13,Moderation API and simple moderator page with audit log,Alua,2,Must,FR-10 FR-12,5,7,12
+PB-14,Report form and list of own reports,Altynay,2,Must,FR-08 FR-18,4,6,10
+PB-15,Foreground GPS guidance,Altynay,2,Must,FR-07,4,6,10
+PB-16,Barrier card and catalogue list on the map,Altynay,2,Must,FR-14 FR-16 FR-17,3,4,7
+PB-17,Field audit of chosen corridors and places,Alua,3,Must,FR-13 FR-17,6,9,14
+PB-18,Independent recheck of an audit subset,Altynay,3,Must,FR-13,3,4,6
+PB-19,Access control and upload tests in CI,Alua,3,Must,NFR-05 NFR-06 NFR-07,2,4,7
+PB-20,Evaluation harness with baseline and origin-destination pairs,Iskander,3,Must,NFR-04,5,8,13
+PB-21,Tune weights on tuning pairs and freeze profiles,Iskander,3,Must,FR-01 FR-04,2,3,5
+PB-22,Large text and screen reader and touch target checks and fixes,Altynay,3,Must,NFR-02,3,5,9
+PB-23,Run the core tasks on iOS,Altynay,3,Must,NFR-03,3,5,10
+PB-24,Run the frozen evaluation and external comparison,Iskander,4,Must,NFR-04,5,7,11
+PB-25,Load test on a declared 2-vCPU server and backup restore,Alua,4,Must,NFR-01 NFR-08,4,6,10
+PB-26,Formative usability test with 5-8 volunteers,Altynay,4,Must,NFR-02,5,7,11
+PB-27,Fix routing defects,Iskander,4,Must,NFR-07,3,5,9
+PB-28,Fix backend defects,Alua,4,Must,NFR-07,3,5,9
+PB-29,Fix mobile defects,Altynay,4,Must,NFR-07,3,5,9
+PB-30,Deploy on a server in Kazakhstan with HTTPS,Alua,5,Must,NFR-05 NFR-09,4,6,11
+PB-31,Release run of all acceptance tests on two platforms,Altynay,5,Must,NFR-03 NFR-07,4,6,10
+PB-32,Verified external lift connectors,Iskander,5,Should,FR-15,3,5,9
+PB-33,Model and evaluation chapters and defence,Iskander,5,Must,,14,18,26
+PB-34,Data and architecture chapters and defence,Alua,5,Must,,14,18,26
+PB-35,Interface chapter and defence,Altynay,5,Must,,14,18,26

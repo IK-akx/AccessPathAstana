@@ -1,0 +1,26 @@
+# Local development only. Set DB_PASSWORD in a .env file that is not committed.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: accesspath
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/20_schema.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "psql", "-h", "127.0.0.1", "-U", "postgres", "-d", "accesspath", "-c", "SELECT 1 FROM graph_import LIMIT 1"]
+      interval: 3s
+      retries: 30
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@db:5432/accesspath
+    command: >
+      sh -c "python -m accesspath.store tests/fixtures/demo.osm &&
+             uvicorn --factory accesspath.api:create_app --host 0.0.0.0"
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  pgdata:

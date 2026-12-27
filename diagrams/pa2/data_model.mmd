@@ -1,0 +1,68 @@
+erDiagram
+  GRAPH_IMPORT ||--o{ NODE : contains
+  GRAPH_IMPORT ||--o{ EDGE : contains
+  NODE ||--o{ EDGE : "source / target"
+  EDGE |o..o{ OBSERVATION : "edge_id (stable)"
+  PLACE |o--o{ OBSERVATION : describes
+  APP_USER ||--o{ OBSERVATION : "observes / verifies"
+  APP_USER ||--o{ BARRIER_REPORT : submits
+  BARRIER_REPORT ||--o{ REPORT_EDGE : affects
+  EDGE |o..o{ REPORT_EDGE : "edge_id (stable)"
+  BARRIER_REPORT ||--o{ PHOTO : has
+  BARRIER_REPORT ||--o{ MODERATION_ACTION : "is decided by"
+  APP_USER ||--o{ MODERATION_ACTION : acts
+  GRAPH_IMPORT { int id PK
+    text source
+    text checksum
+    timestamptz imported_at }
+  NODE { int import_id PK
+    bigint id PK
+    point geom }
+  EDGE { int import_id PK
+    text id PK
+    float length_m
+    bool steps "null = unknown"
+    float kerb_m "null = none known"
+    bool kerb_unknown
+    float incline_pct "null = unknown"
+    float width_m "null = unknown"
+    text surface "null = unknown" }
+  PLACE { bigint id PK
+    text name
+    text category
+    point geom
+    text source
+    bool published }
+  OBSERVATION { bigint id PK
+    text edge_id FK
+    bigint place_id FK
+    text attribute
+    text value "null = not measurable"
+    text method
+    timestamptz observed_at
+    enum status
+    bigint verified_by FK }
+  APP_USER { bigint id PK
+    text email UK
+    text password_hash
+    enum role }
+  BARRIER_REPORT { bigint id PK
+    uuid idempotency_key
+    text kind
+    point geom
+    bool impassable
+    bool temporary
+    enum status
+    int version }
+  REPORT_EDGE { bigint report_id PK
+    text edge_id PK }
+  PHOTO { bigint id PK
+    text storage_key
+    text media_type
+    int size_bytes
+    bool exif_removed }
+  MODERATION_ACTION { bigint id PK
+    enum old_status
+    enum new_status
+    text reason
+    timestamptz acted_at }

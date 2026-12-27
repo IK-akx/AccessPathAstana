@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>AccessPath routing check</title>
+<style>
+body{font:16px system-ui,sans-serif;margin:0;color:#16242e;background:#f4f6f5;display:flex;flex-wrap:wrap}
+form{width:290px;padding:20px;box-sizing:border-box}h1{font-size:20px;margin:0 0 4px}
+label{display:block;margin:14px 0 4px;font-weight:600}select,button{font:inherit;width:100%;min-height:48px}
+button{margin-top:16px;background:#0b5d4e;color:#fff;border:0;border-radius:6px}
+svg{flex:1;min-width:320px;height:100vh;background:#fff}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+line{stroke-width:3;stroke:#7c8a92}line.steps{stroke:#b3261e;stroke-dasharray:3 4}
+line.unknown{stroke:#a86400;stroke-dasharray:9 6}line.kerb{stroke:#b3261e}line.closed{stroke:#000;stroke-width:7}
+polyline{fill:none;stroke:#0b5d4e;stroke-width:9;opacity:.6;stroke-linejoin:round}
+text{font-size:15px;font-weight:600}
+</style>
+<form><h1>AccessPath routing check</h1>Developer page, not the mobile app. Click two points on the map.
+<label for="p">Preset</label><select id="p"></select>
+<label for="m">Unknown data</label><select id="m"><option value="strict">Strict: avoid unknown</option>
+<option value="exploratory">Exploratory: allow and warn</option></select>
+<button>Build route</button><pre id="out" role="status"></pre>
+<div>Red dashed: steps. Red: raised kerb.<br>Orange dashed: something unknown.<br>Black: confirmed closure.</div></form>
+<svg id="map"></svg>
+<script>
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+let ends = [], toXY, toLonLat;
+const add = (tag, attrs, text) => {
+  const el = document.createElementNS(NS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  if (text) el.textContent = text;
+  return $("map").appendChild(el);
+};
+const clear = cls => document.querySelectorAll("." + cls).forEach(e => e.remove());
+function mark() {
+  clear("end");
+  ends.forEach((p, i) => { const [x, y] = toXY(p);
+    add("circle", {cx: x, cy: y, r: 9, fill: "#0b3d91", class: "end"});
+    add("text", {x: x + 13, y: y - 12, class: "end"}, i ? "Destination" : "Origin"); });
+}
+async function build(event) {
+  event?.preventDefault(); clear("route");
+  if (ends.length < 2) return $("out").textContent = "Choose two points.";
+  const r = await fetch("/v1/routes", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({origin: ends[0], destination: ends[1], profile: $("p").value, mode: $("m").value})});
+  const d = await r.json();
+  if (!r.ok) return $("out").textContent = JSON.stringify(d.detail, null, 1);
+  add("polyline", {points: d.geometry.coordinates.map(toXY).join(" "), class: "route"});
+  const i = d.properties;
+  $("out").textContent = `Distance: ${i.distance_m} m\nUnknown share: ${Math.round(i.unknown_share * 100)}%` +
+    `\nKnown violations: ${i.known_violations}\nWarnings: ${JSON.stringify(i.warnings)}\nSnapshot: ${i.snapshot_id}`;
+}
+(async () => {
+  for (const p of await (await fetch("/v1/profiles")).json()) $("p").add(new Option(p.id, p.id));
+  const net = await (await fetch("/debug/network")).json(), pts = net.edges.flatMap(e => e.line);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), box = $("map").getBoundingClientRect(), k = 0.628;
+  const min = a => a.reduce((x, y) => Math.min(x, y)), max = a => a.reduce((x, y) => Math.max(x, y));
+  const x0 = min(xs), y0 = min(ys), pad = 60;
+  const s = Math.min((box.width - 2 * pad) / ((max(xs) - x0) * k), (box.height - 2 * pad) / (max(ys) - y0));
+  toXY = ([lon, lat]) => [pad + (lon - x0) * k * s, box.height - pad - (lat - y0) * s];
+  toLonLat = (x, y) => [x0 + (x - pad) / (k * s), y0 + (box.height - pad - y) / s];
+  for (const e of net.edges) { const [a, b] = e.line.map(toXY);
+    add("line", {x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: e.closed ? "closed" : e.steps ? "steps"
+      : e.kerb > 0.06 ? "kerb" : e.unknown || e.kerb_unknown ? "unknown" : ""}); }
+  $("map").onclick = e => { if (ends.length > 1) ends = [];
+    ends.push(toLonLat(e.clientX - box.left, e.clientY - box.top)); mark(); };
+  document.querySelector("form").onsubmit = build;
+  window.demo = (a, b) => { ends = [a, b]; mark(); return build(); };
+})();
+</script></html>
