@@ -33,7 +33,7 @@ Tool used: Claude (in a Claude project with the Charter, PA1 and the October pac
 | 9 | вот первый драфт нашего проекта, полностью изучи его | here is the first draft of our project, study it fully | Context |
 | 10 | Мы уже выполнили и защитили первый ассаймент, я сейчас загружу условия задачи и наше выполнение, ты их тоже изучи и запомни | we have completed and defended the first assignment; study the task and our work too | Context |
 | 11 | так давай теперь перейдем ко следующему ассайменту (attached: PA2 brief and deadline) | let us move to the next assignment | PA2 package |
+| 12 | сделай черновик ворд документ, который разделен по пунктам, что бы могли заполнять его своим выполнением | Create a draft Word document that is divided into points so that people can fill it in with their own work | PA2 package |
+| 13 | вот наши идеи и наброски по диаграммам и текстовое объяснение каждого момента, изучи их и нарисуй минималистичные диаграммы в берюзовом цвете (attached: PA2_diagrams_draft) | Here are our ideas and sketches for the diagrams, along with a textual explanation of each point. Study them and draw minimalist diagrams in a turquoise color | PA2 package |
+| 14 | по контексту нашего проекта найди нам подходящие Standards and applicability, затем мы сами отберем для нас нужные документы | Based on the context of our project, find us suitable Standards and Applicability criteria, and then we will select the necessary documents ourselves | PA2 package |
 
-What Claude produced from these prompts: the draft of the PA2 report, requirements criteria, first estimates and risk values, ADR drafts, diagrams, the code and tests in `backend/`, and the benchmark run.
-
-What the team checked or changed: _to be filled in by the team before submission_.
